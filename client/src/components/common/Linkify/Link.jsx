@@ -33,7 +33,7 @@ const Link = React.memo(({ href, content, stopPropagation, ...props }) => {
     }
 
     return matchPaths(url.pathname, [Paths.CARDS]);
-  }, [url.pathname, isSameSite]);
+  }, [url, isSameSite]);
 
   const card = useSelector((state) => {
     if (!cardsPathMatch) {
