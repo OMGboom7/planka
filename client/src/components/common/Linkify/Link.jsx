@@ -57,6 +57,12 @@ const Link = React.memo(({ href, content, stopPropagation, ...props }) => {
     [stopPropagation, isSameSite],
   );
 
+  if (!url) {
+    // Invalid href (e.g. unparsable URL swallowed by linkify) - render plain text
+    // eslint-disable-next-line react/jsx-props-no-spreading
+    return <span {...props}>{content}</span>;
+  }
+
   return (
     <a
       {...props} // eslint-disable-line react/jsx-props-no-spreading
